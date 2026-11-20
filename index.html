@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عمر ♥ سما</title>
+<meta property="og:title" content="عمر ♥ سما">
+<meta property="og:description" content="من عمر لسمسومتي">
+<meta name="theme-color" content="#0b0e2b">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap">
+<style>
+/* Layout: one long night sky (her name means sky). Single centered column of chapters over a live starfield. Deliberately dark-only. */
+:root {
+  --night: #0b0e2b;
+  --deep: #151a47;
+  --glass: rgba(255,255,255,0.06);
+  --line: rgba(255,255,255,0.14);
+  --ink: #f4eef8;
+  --muted: #b9b4da;
+  --rose: #f6a8c4;
+  --gold: #f6d88f;
+  --display: "Aref Ruqaa", "Amiri", "Traditional Arabic", serif;
+  --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.glow { position: fixed; inset: auto 0 0 0; height: 60vh; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 120%, rgba(246,168,196,0.18), transparent 65%); }
+main {
+  position: relative; z-index: 1;
+  max-width: 680px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 48px 96px;
+  display: flex; flex-direction: column; gap: 88px;
+}
+h1, h2 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.3; }
+h2 { font-size: clamp(30px, 7vw, 42px); color: var(--gold); text-align: center; }
+p { margin: 0; }
+.kicker { font-size: 14px; letter-spacing: 0.04em; color: var(--rose); text-align: center; }
+section { display: flex; flex-direction: column; gap: 24px; }
+
+/* Hero */
+.hero { text-align: center; gap: 12px; padding-top: 24px; }
+.names { font-size: clamp(64px, 20vw, 120px); display: flex; justify-content: center; align-items: center; gap: 0.25em; }
+.names .heart { color: var(--rose); font-size: 0.45em; animation: beat 1.4s ease-in-out infinite; }
+.names .s { color: var(--ink); text-shadow: 0 0 30px rgba(246,216,143,0.45); }
+.hero .lead { font-size: clamp(18px, 4.6vw, 22px); color: var(--muted); max-width: 30ch; margin: 8px auto 0; }
+@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+
+/* Counter */
+.counter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; direction: rtl; }
+.cell { background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 14px 4px; text-align: center; }
+.cell b { display: block; font-size: clamp(26px, 7vw, 40px); font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.cell span { font-size: 13px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fact { border-top: 1px solid var(--line); padding-top: 12px; }
+.fact b { color: var(--rose); font-size: 22px; font-variant-numeric: tabular-nums; }
+.fact p { font-size: 15px; color: var(--muted); }
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; border-right: 2px dashed var(--line); display: flex; flex-direction: column; gap: 28px; }
+.timeline li { position: relative; padding-right: 26px; }
+.timeline li::before { content: "★"; position: absolute; right: -11px; top: 2px; color: var(--gold); font-size: 18px; line-height: 1; background: var(--night); }
+.timeline li.future::before { color: var(--rose); content: "♥"; }
+.timeline time { font-size: 14px; color: var(--rose); font-variant-numeric: tabular-nums; }
+.timeline h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.timeline p { color: var(--muted); font-size: 16px; }
+
+/* House */
+.house-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.house { width: 100%; max-width: 420px; height: auto; }
+.room { cursor: pointer; outline: none; }
+.room rect, .room path { transition: fill .25s ease; }
+.room:hover .win, .room:focus-visible .win { fill: var(--gold); }
+.room.on .win { fill: var(--gold); }
+.room:focus-visible .frame { stroke: var(--rose); stroke-width: 3; }
+.hint { font-size: 14px; color: var(--muted); text-align: center; }
+.room-card { width: 100%; background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; min-height: 104px; }
+.room-card h3 { margin: 0 0 4px; font-family: var(--display); font-size: 24px; color: var(--rose); }
+.room-card p { color: var(--ink); }
+
+/* Family constellation */
+.family { width: 100%; height: auto; }
+.family text { font-family: var(--body); fill: var(--ink); font-size: 15px; text-anchor: middle; }
+.family .big { font-family: var(--display); font-size: 22px; fill: var(--gold); }
+.family .tw { animation: tw 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tw { 50% { opacity: .55; transform: scale(.85); } }
+
+/* Duaa */
+.duaa { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.duaa li { padding-right: 30px; position: relative; }
+.duaa li::before { content: "🤲"; position: absolute; right: 0; top: 0; font-size: 16px; }
+
+/* Finale */
+.finale { align-items: center; text-align: center; }
+.btn {
+  font-family: var(--display); font-size: 26px; color: var(--night);
+  background: var(--rose); border: 0; border-radius: 999px; padding: 10px 36px; cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(246,168,196,0.18), 0 10px 30px rgba(246,168,196,0.25);
+  transition: transform .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.love { font-family: var(--display); font-size: clamp(36px, 10vw, 60px); color: var(--ink); line-height: 1.4; }
+.love small { display: block; font-family: var(--body); font-size: 17px; color: var(--muted); margin-top: 8px; }
+.sign { font-family: var(--display); font-size: 28px; color: var(--gold); }
+.fly { position: fixed; bottom: -40px; z-index: 5; pointer-events: none; color: var(--rose); animation: up linear forwards; }
+@keyframes up { to { transform: translateY(-115vh) rotate(var(--r)); opacity: 0; } }
+
+@media (max-width: 420px) {
+  .counter { gap: 6px; }
+  .cell span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .names .heart, .family .tw { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<main lang="ar" dir="rtl">
+
+  <section class="hero">
+    <p class="kicker">من عمر لسمسومتي</p>
+    <h1 class="names"><span class="s">عمر</span><span class="heart">♥</span><span class="s">سما</span></h1>
+    <p class="lead">اسمك معناه السما يا سما وانتي فعلا سمايا وكل النجوم الي فيها</p>
+  </section>
+
+  <section>
+    <p class="kicker">من يوم ما قلنا لبعض بحبك يوم 1 / 8 / 2026</p>
+    <h2>بقالنا مع بعض</h2>
+    <div class="counter" aria-live="off">
+      <div class="cell"><b id="d">0</b><span>يوم</span></div>
+      <div class="cell"><b id="h">0</b><span>ساعة</span></div>
+      <div class="cell"><b id="m">0</b><span>دقيقة</span></div>
+      <div class="cell"><b id="s">0</b><span>ثانية</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b id="known">0</b><p>يوم عارفك فيهم من اول ما اتولدتي</p></div>
+      <div class="fact"><b id="bday">0</b><p id="bdayLabel">يوم على عيد ميلادك</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>حكايتنا</h2>
+    <ol class="timeline">
+      <li>
+        <time>17 / 9 / 2009</time>
+        <h3>اتولدت احلى سما ف الدنيا</h3>
+        <p>ومن اليوم ده وانا عارفك وكاني كنت مستنيكي من الاول</p>
+      </li>
+      <li>
+        <time>13 / 5 / 2024</time>
+        <h3>اول مره اخد رقمك</h3>
+        <p>واول مره نتكلم ع الواتساب ومكنتش اعرف ساعتها ان الرقم ده هيبقى احلى رقم ف موبايلي</p>
+      </li>
+      <li>
+        <time>28 / 7 / 2026</time>
+        <h3>رجعنا نتكلم تاني</h3>
+        <p>وبدانا نلمح لبعض اوي اوي وكل واحد فينا مستني التاني يقول الاول 👀</p>
+      </li>
+      <li>
+        <time>1 / 8 / 2026</time>
+        <h3>قلنا لبعض بحبك</h3>
+        <p>احلى يوم ف عمري واليوم الي الدنيا بقت فيه احلى وانا بقيت احسن</p>
+      </li>
+      <li>
+        <time>النهارده</time>
+        <h3>تالته ثانوي</h3>
+        <p>مذاكره وضغط ودروس بس انا جنبك ف كل خطوه وواثق فيكي اوي</p>
+      </li>
+      <li class="future">
+        <time>قريب ان شاء الله</time>
+        <h3>كلية طب اسنان</h3>
+        <p>المجموع الي نفسك فيه واكتر وهتدخلي الكلية الي بتحلمي بيها</p>
+      </li>
+      <li class="future">
+        <time>بعدها بشويه</time>
+        <h3>د. سما بالبالطو الابيض</h3>
+        <p>واول واحد هيقعد ع الكرسي عندك هوه انا وهقول للناس كلها دي الدكتوره بتاعتي انا 👀</p>
+      </li>
+      <li class="future">
+        <time>ف يوم من الايام</time>
+        <h3>بيتنا وتميم وتالا</h3>
+        <p>بيت صغير مليان ضحك ورغي وحب وعيالنا بيجروا فيه</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>بيتنا</h2>
+    <div class="house-wrap">
+      <svg class="house" viewBox="0 0 360 300" role="group" aria-label="بيتنا">
+        <!-- ground -->
+        <ellipse cx="180" cy="286" rx="170" ry="10" fill="rgba(246,168,196,0.15)"/>
+        <!-- clinic sign -->
+        <g class="room" data-room="clinic" tabindex="0" role="button" aria-label="عيادة د. سما">
+          <rect x="300" y="200" width="4" height="84" fill="#8a84b8"/>
+          <rect class="frame win" x="268" y="168" width="70" height="40" rx="6" fill="#2a2f6b" stroke="#8a84b8" stroke-width="2"/>
+          <text x="303" y="186" fill="#f4eef8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">عيادة</text>
+          <text x="303" y="201" fill="#f4eef8" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">د. سما</text>
+        </g>
+        <!-- chimney + roof -->
+        <rect x="190" y="38" width="22" height="40" fill="#2a2f6b" stroke="#8a84b8" stroke-width="2"/>
+        <path d="M30 120 L140 30 L250 120 Z" fill="#232860" stroke="#8a84b8" stroke-width="2" stroke-linejoin="round"/>
+        <text x="140" y="98" fill="#f6a8c4" font-size="22" text-anchor="middle">♥</text>
+        <!-- body -->
+        <rect x="45" y="120" width="190" height="164" fill="#1b2055" stroke="#8a84b8" stroke-width="2"/>
+        <!-- Tameem room -->
+        <g class="room" data-room="tameem" tabindex="0" role="button" aria-label="اوضة تميم">
+          <rect class="frame win" x="62" y="136" width="56" height="48" rx="4" fill="#3a3f80" stroke="#8a84b8" stroke-width="2"/>
+          <line x1="90" y1="136" x2="90" y2="184" stroke="#8a84b8" stroke-width="2"/>
+          <text x="90" y="200" fill="#b9b4da" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">تميم</text>
+        </g>
+        <!-- Tala room -->
+        <g class="room" data-room="tala" tabindex="0" role="button" aria-label="اوضة تالا">
+          <rect class="frame win" x="162" y="136" width="56" height="48" rx="4" fill="#3a3f80" stroke="#8a84b8" stroke-width="2"/>
+          <line x1="190" y1="136" x2="190" y2="184" stroke="#8a84b8" stroke-width="2"/>
+          <text x="190" y="200" fill="#b9b4da" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">تالا</text>
+        </g>
+        <!-- living room -->
+        <g class="room" data-room="living" tabindex="0" role="button" aria-label="الصالة">
+          <rect class="frame win" x="62" y="214" width="56" height="44" rx="4" fill="#3a3f80" stroke="#8a84b8" stroke-width="2"/>
+          <line x1="62" y1="236" x2="118" y2="236" stroke="#8a84b8" stroke-width="2"/>
+          <text x="90" y="274" fill="#b9b4da" font-size="11" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif">الصالة</text>
+        </g>
+        <!-- door -->
+        <g class="room" data-room="door" tabindex="0" role="button" aria-label="باب البيت">
+          <path class="frame win" d="M150 284 L150 226 Q175 204 200 226 L200 284 Z" fill="#3a3f80" stroke="#8a84b8" stroke-width="2"/>
+          <circle cx="192" cy="256" r="3" fill="#f6d88f"/>
+        </g>
+        <!-- kitchen -->
+        <g class="room" data-room="kitchen" tabindex="0" role="button" aria-label="المطبخ">
+          <rect class="frame win" x="210" y="226" width="20" height="30" rx="3" fill="#3a3f80" stroke="#8a84b8" stroke-width="2"/>
+        </g>
+        <!-- moon -->
+        <circle cx="318" cy="48" r="22" fill="#f6d88f"/>
+        <circle cx="328" cy="42" r="20" fill="#0b0e2b"/>
+      </svg>
+      <p class="hint">دوسي ع اي شباك او ع الباب او ع يافطة العيادة</p>
+      <div class="room-card" id="roomCard" aria-live="polite">
+        <h3 id="roomTitle">باب البيت</h3>
+        <p id="roomText">ع الباب مكتوب بيت عمر وسما ومن هنا تبدا كل حكايتنا</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>عيلتنا ف السما</h2>
+    <svg class="family" viewBox="0 0 360 230" role="img" aria-label="عمر وسما وتميم وتالا نجوم ف السما">
+      <g stroke="rgba(246,216,143,0.45)" stroke-width="1.5" stroke-dasharray="4 5">
+        <line x1="90" y1="70" x2="270" y2="70"/>
+        <line x1="90" y1="70" x2="130" y2="170"/>
+        <line x1="270" y1="70" x2="230" y2="170"/>
+        <line x1="130" y1="170" x2="230" y2="170"/>
+      </g>
+      <g fill="#f6d88f">
+        <path class="tw" d="M270 50 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z"/>
+        <path class="tw" style="animation-delay:.8s" d="M90 50 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z"/>
+      </g>
+      <g fill="#f6a8c4">
+        <path class="tw" style="animation-delay:1.4s" d="M230 158 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z"/>
+        <path class="tw" style="animation-delay:2s" d="M130 158 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z"/>
+      </g>
+      <text class="big" x="270" y="122">عمر</text>
+      <text class="big" x="90" y="122">سما</text>
+      <text x="230" y="210">تميم</text>
+      <text x="130" y="210">تالا</text>
+    </svg>
+    <p style="text-align:center;color:var(--muted)">اربع نجوم ف سما واحده ومفيش حاجه هتفرقهم ابدا</p>
+  </section>
+
+  <section>
+    <h2>دعوتلك يا سمسومتي</h2>
+    <ul class="duaa">
+      <li>يا رب احفظ سما من كل شر ومن كل عين ومن كل حاجة توجع قلبها</li>
+      <li>يا رب افتحلها ابواب الفهم والحفظ وكل كلمة تقراها تثبت ف دماغها</li>
+      <li>يا رب ريح قلبها وشيل عنها اي ضغط او خوف واملا قلبها طمانينة</li>
+      <li>يا رب يوم الامتحان ثبتها ويسر لها كل سؤال وذكرها بكل حاجة ذاكرتها</li>
+      <li>يا رب اكتبلها المجموع الي نفسها فيه ودخلها طب اسنان وخليها اشطر دكتورة ف الدنيا</li>
+      <li>يا رب ارزقها الصحة والعافية وخلي ضحكتها الحلوة متفارقش وشها ابدا</li>
+      <li>يا رب احفظلها اهلها وخليهم فخورين بيها دايما</li>
+      <li>يا رب اجمعني بيها على خير ف بيت واحد وخليني دايما سبب ف فرحتها</li>
+    </ul>
+  </section>
+
+  <section class="finale">
+    <h2>ف حاجه اخيره</h2>
+    <button class="btn" id="loveBtn" type="button">دوسي هنا</button>
+    <div id="loveMsg" hidden>
+      <p class="love">بحبك يا سمسومتي<small>بحبك اوي اوي اوي ومحدش ف الدنيا هيحبك قدي ابدا</small></p>
+    </div>
+    <p class="sign">عمر ♥</p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- starfield ---------- */
+  var c = document.getElementById('sky'), x = c.getContext('2d'), stars = [], shoot = null, W, H, dpr;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W * H / 2600); stars = [];
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + 0.2, p: Math.random() * 6.28, s: Math.random() * 0.02 + 0.005 });
+  }
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i]; s.p += reduce ? 0 : s.s;
+      x.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s.p));
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.28); x.fill();
+    }
+    x.globalAlpha = 1;
+    if (!reduce) {
+      if (!shoot && Math.random() < 0.004) shoot = { x: Math.random() * W, y: Math.random() * H * 0.4, l: 0 };
+      if (shoot) {
+        shoot.l += 1;
+        var g = x.createLinearGradient(shoot.x, shoot.y, shoot.x - 90, shoot.y - 45);
+        g.addColorStop(0, 'rgba(255,255,255,' + (1 - shoot.l / 60) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        x.strokeStyle = g; x.lineWidth = 1.5; x.beginPath(); x.moveTo(shoot.x, shoot.y); x.lineTo(shoot.x - 90, shoot.y - 45); x.stroke();
+        shoot.x += 7; shoot.y += 3.5;
+        if (shoot.l > 60) shoot = null;
+      }
+      requestAnimationFrame(draw);
+    }
+  }
+  size(); draw();
+  window.addEventListener('resize', function () { size(); if (reduce) draw(); });
+
+  /* ---------- counters ---------- */
+  var start = new Date(2026, 7, 1), born = new Date(2009, 8, 17);
+  function $(id) { return document.getElementById(id); }
+  function tick() {
+    var now = new Date(), diff = Math.max(0, now - start);
+    $('d').textContent = Math.floor(diff / 864e5);
+    $('h').textContent = Math.floor(diff / 36e5) % 24;
+    $('m').textContent = Math.floor(diff / 6e4) % 60;
+    $('s').textContent = Math.floor(diff / 1e3) % 60;
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    $('known').textContent = Math.round((today - born) / 864e5).toLocaleString('en-US');
+    var b = new Date(now.getFullYear(), 8, 17);
+    if (b < today) b = new Date(now.getFullYear() + 1, 8, 17);
+    var left = Math.round((b - today) / 864e5), age = b.getFullYear() - 2009;
+    if (left === 0) { $('bday').textContent = '🎂'; $('bdayLabel').textContent = 'النهارده عيد ميلادك ال ' + age + ' كل سنة وانتي طيبة يا سمسومتي'; }
+    else { $('bday').textContent = left; $('bdayLabel').textContent = 'يوم على عيد ميلادك ال ' + age; }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- house ---------- */
+  var rooms = {
+    door: ['باب البيت', 'ع الباب مكتوب بيت عمر وسما ومن هنا تبدا كل حكايتنا'],
+    living: ['الصالة', 'هنا هنقعد نرغي زي عادتنا لحد الفجر ونتفرج ع فيلم ونتخانق مين يمسك الريموت 😄'],
+    kitchen: ['المطبخ', 'هنا هعملك احلى كوباية شاي وانتي راجعه تعبانه من العيادة ☕'],
+    tameem: ['اوضة تميم', 'تميم ابننا الراجل الصغير هعلمه يحب مامته ويخاف عليها زي ما انا بحبها بالظبط'],
+    tala: ['اوضة تالا', 'تالا بنتنا الاميرة هتبقى حلوة زي مامتها وهتبقى دلوعة بابا 🎀'],
+    clinic: ['عيادة د. سما', 'احلى دكتورة اسنان ف الدنيا واول زبون عندها هوه عمر 👀♥️']
+  };
+  var els = document.querySelectorAll('.room');
+  function pick(el) {
+    var r = rooms[el.getAttribute('data-room')];
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('on');
+    el.classList.add('on');
+    $('roomTitle').textContent = r[0]; $('roomText').textContent = r[1];
+  }
+  for (var i = 0; i < els.length; i++) {
+    els[i].addEventListener('click', function () { pick(this); });
+    els[i].addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(this); } });
+  }
+
+  /* ---------- finale ---------- */
+  $('loveBtn').addEventListener('click', function () {
+    $('loveMsg').hidden = false;
+    if (reduce) return;
+    var marks = ['♥', '♥', '♥', '❤', '✨'];
+    for (var i = 0; i < 46; i++) {
+      var h = document.createElement('span');
+      h.className = 'fly';
+      h.textContent = marks[i % marks.length];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 26) + 'px';
+      h.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
+      h.style.animationDuration = (3 + Math.random() * 3) + 's';
+      h.style.animationDelay = (Math.random() * 1.2) + 's';
+      document.body.appendChild(h);
+      h.addEventListener('animationend', function () { this.remove(); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
