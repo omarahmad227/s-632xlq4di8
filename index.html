@@ -138,7 +138,7 @@ body.locked { overflow: hidden; }
 .intro .who { font-family: var(--display); font-size: clamp(34px, 10vw, 52px); line-height: 1.4; }
 .intro .who i { color: var(--rose); font-style: normal; font-size: .6em; }
 .intro .wish { max-width: 30ch; }
-.skip { position: absolute; bottom: max(18px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; padding: 8px 16px; cursor: pointer; }
+.skip { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: 10px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; padding: 8px 16px; cursor: pointer; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -156,12 +156,76 @@ body.locked { overflow: hidden; }
 .gift.open .msg { visibility: visible; animation: rise .7s ease both; }
 .letter { background: var(--glass); border: 1px solid var(--gold); border-radius: 22px; padding: 30px 22px; display: flex; flex-direction: column; gap: 18px; text-align: center; }
 
+/* Opening: found + reveal + shore */
+.found { background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 4px 22px; color: var(--rose); opacity: 0; transform: translateY(-8px); transition: opacity .5s ease, transform .5s ease; }
+.found.on { opacity: 1; transform: none; }
+.reveal-name { font-family: var(--display); font-size: clamp(38px, 11vw, 64px); line-height: 1.5; text-shadow: 0 0 34px rgba(246,168,196,.6); }
+.reveal-stars { color: var(--gold); letter-spacing: .6em; margin-right: -.6em; }
+.intro #step2 { padding-bottom: 24vh; }
+.shore { overflow: visible; position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 22vh; }
+
+/* Music */
+.music { position: fixed; z-index: 10; left: max(14px, env(safe-area-inset-left, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--line); background: var(--deep); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.music[hidden] { display: none; }
+.music[aria-pressed="true"] { color: var(--night); background: var(--rose); box-shadow: 0 0 0 6px rgba(246,168,196,.18); }
+
+/* Moons */
+.moons { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 14px; }
+.moon { text-align: center; }
+.moon svg { width: 92px; height: 92px; overflow: visible; filter: drop-shadow(0 0 14px rgba(246,216,143,.35)); }
+.moon time { display: block; color: var(--rose); font-size: 14px; }
+.moon b { display: block; font-weight: 600; line-height: 1.6; }
+.moon p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+/* Connect the stars */
+.connect { width: 100%; max-width: 440px; margin: 0 auto; height: auto; display: block; }
+.connect .line { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.connect .heart-fill { fill: var(--rose); opacity: 0; transition: opacity 1.4s ease; }
+.connect .name { font-family: var(--display); font-size: 62px; fill: var(--ink); text-anchor: middle; opacity: 0; transition: opacity 1.4s ease .5s; }
+.connect.done .heart-fill { opacity: .28; }
+.connect.done .name { opacity: 1; }
+.connect .dot { cursor: pointer; outline: none; }
+.connect .dot .core { fill: var(--muted); }
+.connect .dot .halo { fill: var(--rose); opacity: 0; }
+.connect .dot.lit .core { fill: var(--gold); }
+.connect .dot.next .core { fill: #fff; }
+.connect .dot.next .halo { opacity: .35; animation: pulse 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.connect .dot:focus-visible .halo { opacity: .8; }
+.connect.done .dot { cursor: default; }
+@keyframes pulse { 50% { transform: scale(1.5); opacity: .12; } }
+
+/* Open when */
+.whens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.when { min-height: 64px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.when[aria-pressed="true"] { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.when-card { min-height: 148px; display: grid; place-items: center; text-align: center; padding: 22px 20px; border-right: 3px solid var(--gold); background: var(--glass); border-radius: 16px; }
+
+/* Clouds */
+.clouds { position: relative; height: 260px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle at 50% 120%, #3b2f6e, var(--night) 70%); display: grid; place-items: center; text-align: center; padding: 20px; }
+.clouds p { font-family: var(--display); font-size: 25px; line-height: 1.7; }
+.clouds canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .9s ease; }
+.clouds.clear canvas { opacity: 0; pointer-events: none; }
+.link { align-self: center; background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; padding: 8px 14px; cursor: pointer; }
+
+/* Envelope */
+.envelope { position: relative; width: 100%; max-width: 400px; margin: 0 auto; aspect-ratio: 8 / 5; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #232860; cursor: pointer; padding: 0; color: var(--ink); font: inherit; }
+.envelope svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.envelope .seal { position: absolute; left: 50%; top: 52%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--rose); color: var(--night); display: grid; place-items: center; font-size: 28px; animation: beat 1.8s ease-in-out infinite; }
+.envelope .to { position: absolute; left: 0; right: 0; bottom: 12px; font-family: var(--display); font-size: 20px; }
+.envelope[hidden], .letter[hidden] { display: none; }
+.letter { animation: rise .9s ease both; }
+.music:focus-visible, .when:focus-visible, .link:focus-visible, .envelope:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+/* Scroll reveal */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.rv.seen { opacity: 1; transform: none; }
+
 @media (max-width: 420px) {
   .counter { gap: 6px; }
   .cell span { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro .step, .search .q::after, .search.ready .go, .gift.open .msg { animation: none; }
+  .intro .step, .search .q::after, .search.ready .go, .gift.open .msg, .connect .dot.next .halo, .envelope .seal, .letter { animation: none; }
   .names .heart, .family .tw { animation: none; }
 }
 </style>
@@ -178,9 +242,25 @@ body.locked { overflow: hidden; }
       <span class="q" id="typed"></span>
       <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0b0e2b" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></span>
     </button>
+    <p class="found" id="found">لقيناها ♥</p>
     <p class="hint">دوسي ع البحث وشوفي النتيجه 👀</p>
   </div>
+  <div class="step" id="stepName" hidden>
+    <p class="reveal-stars" aria-hidden="true">★♥★</p>
+    <p class="reveal-name">هيه سما<br>نور عيني</p>
+  </div>
   <div class="step" id="step2" hidden>
+    <svg class="shore" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="197" cy="66" r="62" fill="#f6d88f" opacity=".16"/><circle cx="197" cy="66" r="48" fill="#f6d88f"/>
+      <rect x="-800" y="92" width="2000" height="90" fill="#2b2a66"/>
+      <path d="M-800 92H1200" stroke="#f6d88f" stroke-opacity=".4"/>
+      <g stroke="#f6a8c4" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M110 102h50M236 102h54M128 112h34M232 112h30"/></g>
+      <path d="M-800 150Q200 118 1200 150V190H-800Z" fill="#06081c"/>
+      <g fill="#06081c" stroke="#06081c" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="213" cy="68" r="9"/><path d="M203 80h20l4 30-4 30h-20l-3-30z"/><path d="M204 86l-8 26" stroke-width="6"/>
+        <circle cx="181" cy="76" r="8.5"/><path d="M172 76q-2-12 9-12t10 12l2 14h-22z"/><path d="M174 88h14l10 52h-34z"/><path d="M187 92l9 20" stroke-width="5"/>
+      </g>
+    </svg>
     <p class="year">2027</p>
     <p class="who">عمر <i>♥</i> سما</p>
     <p class="wish">النتيجه طلعت انتي يا سمسومتي وكل سنه وانتي معايا</p>
@@ -188,6 +268,8 @@ body.locked { overflow: hidden; }
   </div>
   <button class="skip" id="skip" type="button">ادخلي ع طول</button>
 </div>
+
+<button class="music" id="music" type="button" aria-label="الموسيقى" aria-pressed="false" hidden>♫</button>
 
 <main lang="ar" dir="rtl">
 
@@ -261,6 +343,17 @@ body.locked { overflow: hidden; }
         <p>بيت صغير مليان ضحك ورغي وحب وعيالنا بيجروا فيه</p>
       </li>
     </ol>
+  </section>
+
+  <section>
+    <h2>القمر ف ايامنا</h2>
+    <p class="hint">ده شكل القمر الحقيقي ف كل ليله من دول محسوب بتاريخه</p>
+    <div class="moons" id="moons">
+      <div class="moon" data-t="2009-09-17T19:00:00Z"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><time>17 / 9 / 2009</time><b>ليلة ما اتولدتي</b><p>القمر كان شبه مختفي اصله عرف ان ف سما جديده نورت</p></div>
+      <div class="moon" data-t="2026-08-01T19:00:00Z"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><time>1 / 8 / 2026</time><b>ليلة بحبك</b><p>كان منور وفرحان زيي بالظبط</p></div>
+      <div class="moon" data-t="2026-09-09T19:00:00Z"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><time>9 / 9 / 2026</time><b>ليلة اول مقابله لوحدنا</b><p>استخبى تاني عشان يسيبنا لوحدنا 🙈</p></div>
+      <div class="moon" data-t="now"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><time>الليله</time><b id="moonNow">القمر دلوقتي</b><p>بصي عليه من الشباك وافتكري اني ببص ع نفس القمر</p></div>
+    </div>
   </section>
 
   <section>
@@ -347,6 +440,15 @@ body.locked { overflow: hidden; }
   </section>
 
   <section>
+    <h2>وصلي النجوم</h2>
+    <p class="hint" id="connectHint" aria-live="polite">دوسي ع النجمه الي بتنور وكملي وشوفي هتطلع ايه</p>
+    <svg class="connect" id="connect" viewBox="0 0 360 310" role="group" aria-label="وصلي النجوم">
+      <path class="heart-fill" d=""/><path class="line" d=""/>
+      <text class="name" x="180" y="165">سما</text>
+    </svg>
+  </section>
+
+  <section>
     <h2>دعوتلك يا سمسومتي</h2>
     <ul class="duaa">
       <li>يا رب احفظ سما من كل شر ومن كل عين ومن كل حاجة توجع قلبها</li>
@@ -358,6 +460,20 @@ body.locked { overflow: hidden; }
       <li>يا رب احفظلها اهلها وخليهم فخورين بيها دايما</li>
       <li>يا رب اجمعني بيها على خير ف بيت واحد وخليني دايما سبب ف فرحتها</li>
     </ul>
+  </section>
+
+  <section>
+    <h2>افتحيها لما</h2>
+    <p class="hint">الصفحه دي معاكي طول السنه وكل ما تحتاجيني ارجعيلها</p>
+    <div class="whens" id="whens">
+      <button class="when" type="button" aria-pressed="false">تتعبي من المذاكره</button>
+      <button class="when" type="button" aria-pressed="false">تخافي من الامتحان</button>
+      <button class="when" type="button" aria-pressed="false">اوحشك</button>
+      <button class="when" type="button" aria-pressed="false">تزعلي مني</button>
+      <button class="when" type="button" aria-pressed="false">متعرفيش تنامي</button>
+      <button class="when" type="button" aria-pressed="false">تبقي فرحانه</button>
+    </div>
+    <div class="when-card" aria-live="polite"><p id="whenText">اختاري انتي حاسه ب ايه دلوقتي</p></div>
   </section>
 
   <section>
@@ -380,8 +496,22 @@ body.locked { overflow: hidden; }
   </section>
 
   <section>
+    <h2>ابعدي الغيم</h2>
+    <p class="hint">امسحي الغيم ب صباعك ف حاجه مستخبيه وراه</p>
+    <div class="clouds" id="clouds">
+      <p>مهما الغيم كتر<br>السما بتفضل سما<br>وانا بفضل بحبك ♥</p>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <button class="link" id="clearClouds" type="button">ابعدي الغيم كله مره واحده</button>
+  </section>
+
+  <section>
     <h2>جواب السنه الجديده</h2>
-    <div class="letter">
+    <button class="envelope" id="envelope" type="button" aria-label="افتحي الجواب">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200L130 95M320 200L190 95" stroke="#8a84b8" stroke-opacity=".5"/><path d="M0 0H320L160 112Z" fill="#2d3377" stroke="#8a84b8" stroke-opacity=".6"/></svg>
+      <span class="seal" aria-hidden="true">♥</span><span class="to">الى سمسومتي</span>
+    </button>
+    <div class="letter" id="letter" tabindex="-1" hidden>
       <p>يا سما 2026 كانت السنه الي رجعتك ليا وعشان كده هفضل احبها مهما حصل</p>
       <p>و2027 دي سنتك انتي سنة تعبك الي هيبان وحلمك الي هيقرب وانا هفضل واقف جنبك لحد ما نفرح بيه سوا</p>
       <p>كل سنه وانتي طيبه وكل سنه واحنا مع بعض</p>
@@ -480,16 +610,19 @@ body.locked { overflow: hidden; }
   /* ---------- new year opening ---------- */
   (function () {
     var intro = $('intro'), main = document.querySelector('main'), fc = $('fire'), f = fc.getContext('2d');
-    var text = 'احلى حاجه دخلت بيها 2027', n = 0, timer, parts = [], running = false, fw, fh, frame = 0;
+    var text = 'احلى حاجه دخلت بيها 2027', n = 0, timer, nameTimer, parts = [], running = false, fw, fh, frame = 0;
     var colors = ['#f6d88f', '#f6a8c4', '#f4eef8', '#b9b4da'];
     intro.hidden = false; main.inert = true; document.body.classList.add('locked');
-    function ready() { clearInterval(timer); $('typed').textContent = text; $('search').classList.add('ready'); }
+    function ready() { clearInterval(timer); $('typed').textContent = text; $('search').classList.add('ready'); $('found').classList.add('on'); }
     if (reduce) ready();
     else timer = setInterval(function () { n++; $('typed').textContent = text.slice(0, n); if (n >= text.length) ready(); }, 95);
     function fit() { var r = Math.min(window.devicePixelRatio || 1, 2); fw = fc.clientWidth; fh = fc.clientHeight; fc.width = fw * r; fc.height = fh * r; f.setTransform(r, 0, 0, r, 0, 0); }
     function burst() {
+      var heart = Math.random() < 0.3;
       var bx = fw * (0.12 + Math.random() * 0.76), by = fh * (0.08 + Math.random() * 0.34), col = colors[Math.floor(Math.random() * colors.length)];
-      for (var i = 0; i < 64; i++) { var a = Math.random() * 6.28, v = Math.random() * 3.6 + 0.6; parts.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: col }); }
+      for (var i = 0; i < 64; i++) { var a = Math.random() * 6.28, v = Math.random() * 3.6 + 0.6, vx = Math.cos(a) * v, vy = Math.sin(a) * v;
+        if (heart) { vx = 0.2 * 16 * Math.pow(Math.sin(a), 3); vy = -0.2 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)); }
+        parts.push({ x: bx, y: by, vx: vx, vy: vy, l: 1, c: heart ? '#f6a8c4' : col }); }
     }
     function fire() {
       if (!running) return;
@@ -504,17 +637,149 @@ body.locked { overflow: hidden; }
       f.globalAlpha = 1; requestAnimationFrame(fire);
     }
     $('search').addEventListener('click', function () {
-      ready(); $('step1').hidden = true; $('step2').hidden = false; $('enter').focus({ preventScroll: true });
-      if (!reduce) { fit(); window.addEventListener('resize', fit); running = true; fire(); }
+      ready(); $('step1').hidden = true; $('stepName').hidden = false; $('skip').focus({ preventScroll: true });
+      nameTimer = setTimeout(showYear, 2600);
     });
+    function showYear() {
+      $('stepName').hidden = true; $('step2').hidden = false; $('enter').focus({ preventScroll: true });
+      if (!reduce) { fit(); window.addEventListener('resize', fit); running = true; fire(); }
+    }
     function close() {
-      clearInterval(timer); main.inert = false; document.body.classList.remove('locked'); intro.classList.add('bye');
+      clearInterval(timer); clearTimeout(nameTimer); main.inert = false; $('music').hidden = false; document.body.classList.remove('locked'); intro.classList.add('bye');
       setTimeout(function () { running = false; intro.hidden = true; window.removeEventListener('resize', fit); }, 700);
     }
-    $('enter').addEventListener('click', close); $('skip').addEventListener('click', close);
+    $('enter').addEventListener('click', function () { close(); setMusic(true); }); $('skip').addEventListener('click', close);
     var gifts = document.querySelectorAll('.gift');
     for (var i = 0; i < gifts.length; i++) gifts[i].addEventListener('click', function () { this.classList.add('open'); this.removeAttribute('aria-label'); });
   })();
+
+  /* ---------- music box (original little tune, generated live) ---------- */
+  var ac = null, playing = false, beatNo = 0, nextAt = 0, mtimer;
+  var tune = [76, 0, 79, 84, 0, 83, 79, 0, 76, 74, 0, 0, 72, 0, 76, 81, 0, 79, 76, 0, 74, 72, 0, 0, 77, 0, 81, 84, 0, 81, 79, 0, 76, 74, 0, 72, 74, 0, 76, 74, 0, 71, 72, 0, 0, 0, 0, 0];
+  var bass = [48, 45, 53, 55], roots = [[55, 64], [52, 60], [57, 65], [55, 62]];
+  function note(m, t, vol, len) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + 0.05);
+  }
+  function schedule() {
+    while (nextAt < ac.currentTime + 0.5) {
+      var i = beatNo % 48, bar = Math.floor(i / 12), m = tune[i];
+      if (m) { note(m, nextAt, 0.11, 1.7); note(m + 12, nextAt, 0.025, 0.9); }
+      if (i % 6 === 0) note(bass[bar], nextAt, 0.09, 2.2);
+      if (i % 6 === 2) note(roots[bar][0], nextAt, 0.04, 1.4);
+      if (i % 6 === 4) note(roots[bar][1], nextAt, 0.04, 1.4);
+      beatNo++; nextAt += 0.27;
+    }
+  }
+  function setMusic(on) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { $('music').hidden = true; return; }
+    if (!ac) ac = new AC();
+    playing = on; $('music').setAttribute('aria-pressed', on ? 'true' : 'false'); clearInterval(mtimer);
+    if (on) { ac.resume(); nextAt = ac.currentTime + 0.1; mtimer = setInterval(schedule, 120); } else ac.suspend();
+  }
+  $('music').addEventListener('click', function () { setMusic(!playing); });
+  document.addEventListener('visibilitychange', function () {
+    if (!ac || !playing) return;
+    clearInterval(mtimer);
+    if (document.hidden) ac.suspend();
+    else { ac.resume(); nextAt = ac.currentTime + 0.1; mtimer = setInterval(schedule, 120); }
+  });
+
+  /* ---------- moons (phase after Meeus) ---------- */
+  function moon(date) {
+    var T = (date.getTime() / 864e5 + 2440587.5 - 2451545) / 36525, r = Math.PI / 180;
+    var D = (297.8501921 + 445267.1114034 * T) * r, M = (357.5291092 + 35999.0502909 * T) * r, N = (134.9633964 + 477198.8675055 * T) * r;
+    var i = Math.PI - D - r * (6.289 * Math.sin(N) - 2.1 * Math.sin(M) + 1.274 * Math.sin(2 * D - N) + 0.658 * Math.sin(2 * D) + 0.214 * Math.sin(2 * N) + 0.11 * Math.sin(D));
+    return { k: (1 + Math.cos(i)) / 2, waxing: Math.sin(i) > 0 };
+  }
+  document.querySelectorAll('.moon').forEach(function (el) {
+    var t = el.getAttribute('data-t'), m = moon(t === 'now' ? new Date() : new Date(t)), rx = Math.abs(1 - 2 * m.k) * 42;
+    var outer = m.waxing ? 1 : 0, inner = (m.k < 0.5) === m.waxing ? 0 : 1;
+    el.querySelector('svg').innerHTML = '<circle r="42" fill="#1d2256" stroke="#8a84b8" stroke-opacity=".5"/><path fill="#f6d88f" d="M0 -42A42 42 0 0 ' + outer + ' 0 42A' + rx + ' 42 0 0 ' + inner + ' 0 -42Z"/>';
+    if (t === 'now') $('moonNow').textContent = 'منور ' + Math.round(m.k * 100) + '% دلوقتي';
+  });
+
+  /* ---------- connect the stars ---------- */
+  (function () {
+    var svg = $('connect'), NS = 'http://www.w3.org/2000/svg', at = 0, dots = [];
+    var pts = [[180, 92], [228, 42], [290, 50], [318, 108], [290, 170], [236, 226], [180, 280], [124, 226], [70, 170], [42, 108], [70, 50], [132, 42]];
+    function path(n) { return pts.slice(0, n).map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(''); }
+    svg.querySelector('.heart-fill').setAttribute('d', path(12) + 'Z');
+    function mark() { dots.forEach(function (d, i) { d.setAttribute('class', 'dot' + (i < at ? ' lit' : i === at ? ' next' : '')); }); }
+    function tap(i) {
+      if (at >= pts.length) return;
+      if (i !== at) { $('connectHint').textContent = 'لا مش دي دوري ع النجمه الي بتنور 👀'; return; }
+      at++; svg.querySelector('.line').setAttribute('d', path(at) + (at === pts.length ? 'Z' : '')); mark();
+      $('connectHint').textContent = at === pts.length ? 'طلع قلبي وانتي الي ف النص ♥' : 'كملي فاضل ' + (pts.length - at);
+      if (at === pts.length) svg.classList.add('done');
+    }
+    pts.forEach(function (p, i) {
+      var g = document.createElementNS(NS, 'g');
+      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'نجمه ' + (i + 1));
+      g.innerHTML = '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="25" fill="transparent"/><circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="13"/><circle class="core" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/>';
+      g.addEventListener('click', function () { tap(i); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(i); } });
+      svg.appendChild(g); dots.push(g);
+    });
+    mark();
+  })();
+
+  /* ---------- open when ---------- */
+  var whens = document.querySelectorAll('.when'), whenText = [
+    'اقفلي الكتاب عشر دقايق واشربي حاجه سخنه وخدي نفس التعب ده كله هيبقى حكايه بنضحك عليها ف عيادتك 🦷',
+    'انتي ذاكرتي وتعبتي والباقي ع ربنا اقري الفاتحه وادخلي واثقه وانا بدعيلك من هنا لحد ما تخرجي 🤲',
+    'وانتي كمان وحشتيني ومن قبل ما تفتحي الصفحه ابعتيلي دلوقتي حالا ومتفكريش 📱',
+    'حقك عليا متناميش زعلانه كلميني وانا هسمعك للاخر واصالحك لحد ما تضحكي 🥺',
+    'غمضي عينك وعدي النجوم الي ف الصفحه وانا عند كل نجمه بقولك تصبحي ع خير يا سمسومتي 🌙',
+    'يبقى انا كمان فرحان احكيلي بسرعه حصل ايه عايز اعيشها معاكي 🎉'
+  ];
+  whens.forEach(function (b, i) { b.addEventListener('click', function () {
+    whens.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    $('whenText').textContent = whenText[i];
+  }); });
+
+  /* ---------- clouds ---------- */
+  (function () {
+    var box = $('clouds'), cv = box.querySelector('canvas'), k = cv.getContext('2d'), w, h, last = null, cells = {}, touched = false;
+    function paint() {
+      if (touched) return;
+      w = cv.width = cv.clientWidth; h = cv.height = cv.clientHeight;
+      k.fillStyle = '#aaa6d2'; k.fillRect(0, 0, w, h);
+      for (var i = 0; i < 90; i++) {
+        var x0 = Math.random() * w, y0 = Math.random() * h, r0 = 26 + Math.random() * 44, g = k.createRadialGradient(x0, y0 - r0 * 0.3, 2, x0, y0, r0);
+        g.addColorStop(0, 'rgba(255,250,255,.75)'); g.addColorStop(1, 'rgba(226,218,244,0)');
+        k.fillStyle = g; k.beginPath(); k.arc(x0, y0, r0, 0, 6.28); k.fill();
+      }
+    }
+    function wipe(e) {
+      var b = cv.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; touched = true;
+      if (!last) last = [px, py];
+      k.globalCompositeOperation = 'destination-out'; k.lineWidth = 54; k.lineCap = 'round';
+      k.beginPath(); k.moveTo(last[0], last[1]); k.lineTo(px + 0.1, py); k.stroke();
+      var steps = Math.ceil(Math.hypot(px - last[0], py - last[1]) / 20) + 1;
+      for (var s = 0; s <= steps; s++) cells[Math.floor((last[0] + (px - last[0]) * s / steps) / (w / 8)) + ',' + Math.floor((last[1] + (py - last[1]) * s / steps) / (h / 5))] = 1;
+      last = [px, py];
+      if (Object.keys(cells).length >= 22) clear();
+    }
+    function clear() { box.classList.add('clear'); $('clearClouds').hidden = true; }
+    cv.addEventListener('pointerdown', function (e) { last = null; wipe(e); });
+    cv.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || e.buttons) wipe(e); });
+    cv.addEventListener('pointerup', function () { last = null; });
+    $('clearClouds').addEventListener('click', clear);
+    window.addEventListener('resize', paint); paint();
+  })();
+
+  /* ---------- letter ---------- */
+  $('envelope').addEventListener('click', function () { this.hidden = true; $('letter').hidden = false; $('letter').focus({ preventScroll: true }); });
+
+  /* ---------- reveal on scroll ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('main h2, .timeline li, .moon, .promises li, .gift, .duaa li, .when-card, .clouds, .envelope').forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  }
 
   /* ---------- finale ---------- */
   $('loveBtn').addEventListener('click', function () {
