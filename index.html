@@ -121,11 +121,47 @@ section { display: flex; flex-direction: column; gap: 24px; }
 .fly { position: fixed; bottom: -40px; z-index: 5; pointer-events: none; color: var(--rose); animation: up linear forwards; }
 @keyframes up { to { transform: translateY(-115vh) rotate(var(--r)); opacity: 0; } }
 
+/* New year opening */
+body.locked { overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 20; background: var(--night); overflow: hidden; transition: opacity .7s ease; }
+.intro[hidden], .intro .step[hidden] { display: none; }
+.intro.bye { opacity: 0; pointer-events: none; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro .step { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; animation: rise .8s ease both; }
+.search { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 8px 22px 8px 8px; color: var(--ink); font: inherit; text-align: right; cursor: pointer; box-shadow: 0 10px 40px rgba(246,168,196,0.18); }
+.search .q { flex: 1; min-height: 1.9em; }
+.search .q::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-right: 3px; vertical-align: -0.2em; background: var(--rose); animation: blink 1s steps(1) infinite; }
+.search .go { width: 46px; height: 46px; border-radius: 50%; background: var(--rose); display: grid; place-items: center; flex: none; }
+.search.ready .go { animation: beat 1.4s ease-in-out infinite; }
+.search:focus-visible, .gift:focus-visible, .skip:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.year { font-size: clamp(76px, 24vw, 140px); font-weight: 600; line-height: 1; color: var(--gold); text-shadow: 0 0 40px rgba(246,216,143,0.5); font-variant-numeric: tabular-nums; }
+.intro .who { font-family: var(--display); font-size: clamp(34px, 10vw, 52px); line-height: 1.4; }
+.intro .who i { color: var(--rose); font-style: normal; font-size: .6em; }
+.intro .wish { max-width: 30ch; }
+.skip { position: absolute; bottom: max(18px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; padding: 8px 16px; cursor: pointer; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Promises, gifts, letter */
+.promises { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.promises li { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; text-align: center; }
+.gifts { display: flex; flex-direction: column; gap: 14px; }
+.gift { position: relative; display: grid; place-items: center; width: 100%; min-height: 150px; padding: 22px; overflow: hidden; background: var(--deep); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; font: inherit; line-height: inherit; cursor: pointer; }
+.gift .msg { visibility: hidden; font-family: var(--display); font-size: 21px; line-height: 1.8; }
+.gift .wrap { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .5s ease, transform .5s ease;
+  background: linear-gradient(90deg, transparent calc(50% - 9px), rgba(246,168,196,.4) 0 calc(50% + 9px), transparent 0), linear-gradient(transparent calc(50% - 9px), rgba(246,168,196,.4) 0 calc(50% + 9px), transparent 0), #232860; }
+.gift .wrap b { width: 60px; height: 60px; border-radius: 50%; background: var(--rose); display: grid; place-items: center; font-size: 28px; line-height: 1; }
+.gift.open { cursor: default; }
+.gift.open .wrap { opacity: 0; transform: scale(1.25); pointer-events: none; }
+.gift.open .msg { visibility: visible; animation: rise .7s ease both; }
+.letter { background: var(--glass); border: 1px solid var(--gold); border-radius: 22px; padding: 30px 22px; display: flex; flex-direction: column; gap: 18px; text-align: center; }
+
 @media (max-width: 420px) {
   .counter { gap: 6px; }
   .cell span { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .intro .step, .search .q::after, .search.ready .go, .gift.open .msg { animation: none; }
   .names .heart, .family .tw { animation: none; }
 }
 </style>
@@ -134,6 +170,24 @@ section { display: flex; flex-direction: column; gap: 24px; }
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="هدية السنة الجديدة" hidden>
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <div class="step" id="step1">
+    <button class="search" id="search" type="button" aria-label="احلى حاجه دخلت بيها 2027">
+      <span class="q" id="typed"></span>
+      <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0b0e2b" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg></span>
+    </button>
+    <p class="hint">دوسي ع البحث وشوفي النتيجه 👀</p>
+  </div>
+  <div class="step" id="step2" hidden>
+    <p class="year">2027</p>
+    <p class="who">عمر <i>♥</i> سما</p>
+    <p class="wish">النتيجه طلعت انتي يا سمسومتي وكل سنه وانتي معايا</p>
+    <button class="btn" id="enter" type="button">افتحي هديتك</button>
+  </div>
+  <button class="skip" id="skip" type="button">ادخلي ع طول</button>
+</div>
 
 <main lang="ar" dir="rtl">
 
@@ -180,6 +234,11 @@ section { display: flex; flex-direction: column; gap: 24px; }
         <time>1 / 8 / 2026</time>
         <h3>قلنا لبعض بحبك</h3>
         <p>احلى يوم ف عمري واليوم الي الدنيا بقت فيه احلى وانا بقيت احسن</p>
+      </li>
+      <li>
+        <time>9 / 9 / 2026</time>
+        <h3>اول يوم اتقابلنا فيه سوا لوحدنا</h3>
+        <p>انا وانتي وبس ومن غير اي حد معانا واليوم ده هيفضل محفور ف قلبي طول العمر ♥</p>
       </li>
       <li>
         <time>النهارده</time>
@@ -301,6 +360,35 @@ section { display: flex; flex-direction: column; gap: 24px; }
     </ul>
   </section>
 
+  <section>
+    <h2>وعودي ليكي ف 2027</h2>
+    <ul class="promises">
+      <li>اوعدك ابقى جنبك ف ايام المذاكره الصعبه قبل الايام الحلوه</li>
+      <li>اوعدك اسمعك للاخر حتى لو الحكايه هيه هيه للمره العاشره 😄</li>
+      <li>اوعدك مننامش واحنا زعلانين من بعض</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>هدايا صغيره ليكي</h2>
+    <p class="hint">دوسي ع كل هديه وافتحيها</p>
+    <div class="gifts">
+      <button class="gift" type="button" aria-label="افتحي الهديه الاولى"><span class="msg">لو السما فيها الف نجمه انا عيني مش شايفه غير واحده اسمها سما</span><span class="wrap" aria-hidden="true"><b>🎁</b></span></button>
+      <button class="gift" type="button" aria-label="افتحي الهديه التانيه"><span class="msg">رساله واحده منك بتقلب يومي كله وانتي مش واخده بالك</span><span class="wrap" aria-hidden="true"><b>🎁</b></span></button>
+      <button class="gift" type="button" aria-label="افتحي الهديه التالته"><span class="msg">يوم ما تتعبي من المذاكره افتكري ان ف حد شايفك دكتوره من دلوقتي</span><span class="wrap" aria-hidden="true"><b>🎁</b></span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>جواب السنه الجديده</h2>
+    <div class="letter">
+      <p>يا سما 2026 كانت السنه الي رجعتك ليا وعشان كده هفضل احبها مهما حصل</p>
+      <p>و2027 دي سنتك انتي سنة تعبك الي هيبان وحلمك الي هيقرب وانا هفضل واقف جنبك لحد ما نفرح بيه سوا</p>
+      <p>كل سنه وانتي طيبه وكل سنه واحنا مع بعض</p>
+      <p class="sign">عمر ♥ سما</p>
+    </div>
+  </section>
+
   <section class="finale">
     <h2>ف حاجه اخيره</h2>
     <button class="btn" id="loveBtn" type="button">دوسي هنا</button>
@@ -388,6 +476,45 @@ section { display: flex; flex-direction: column; gap: 24px; }
     els[i].addEventListener('click', function () { pick(this); });
     els[i].addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(this); } });
   }
+
+  /* ---------- new year opening ---------- */
+  (function () {
+    var intro = $('intro'), main = document.querySelector('main'), fc = $('fire'), f = fc.getContext('2d');
+    var text = 'احلى حاجه دخلت بيها 2027', n = 0, timer, parts = [], running = false, fw, fh, frame = 0;
+    var colors = ['#f6d88f', '#f6a8c4', '#f4eef8', '#b9b4da'];
+    intro.hidden = false; main.inert = true; document.body.classList.add('locked');
+    function ready() { clearInterval(timer); $('typed').textContent = text; $('search').classList.add('ready'); }
+    if (reduce) ready();
+    else timer = setInterval(function () { n++; $('typed').textContent = text.slice(0, n); if (n >= text.length) ready(); }, 95);
+    function fit() { var r = Math.min(window.devicePixelRatio || 1, 2); fw = fc.clientWidth; fh = fc.clientHeight; fc.width = fw * r; fc.height = fh * r; f.setTransform(r, 0, 0, r, 0, 0); }
+    function burst() {
+      var bx = fw * (0.12 + Math.random() * 0.76), by = fh * (0.08 + Math.random() * 0.34), col = colors[Math.floor(Math.random() * colors.length)];
+      for (var i = 0; i < 64; i++) { var a = Math.random() * 6.28, v = Math.random() * 3.6 + 0.6; parts.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: col }); }
+    }
+    function fire() {
+      if (!running) return;
+      if (frame++ % 42 === 0) burst();
+      f.clearRect(0, 0, fw, fh);
+      parts = parts.filter(function (p) { return p.l > 0; });
+      parts.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vx *= 0.98; p.vy = p.vy * 0.98 + 0.035; p.l -= 0.013;
+        f.globalAlpha = Math.max(0, p.l); f.strokeStyle = p.c; f.lineWidth = 2; f.lineCap = 'round';
+        f.beginPath(); f.moveTo(p.x, p.y); f.lineTo(p.x - p.vx * 4, p.y - p.vy * 4); f.stroke();
+      });
+      f.globalAlpha = 1; requestAnimationFrame(fire);
+    }
+    $('search').addEventListener('click', function () {
+      ready(); $('step1').hidden = true; $('step2').hidden = false; $('enter').focus({ preventScroll: true });
+      if (!reduce) { fit(); window.addEventListener('resize', fit); running = true; fire(); }
+    });
+    function close() {
+      clearInterval(timer); main.inert = false; document.body.classList.remove('locked'); intro.classList.add('bye');
+      setTimeout(function () { running = false; intro.hidden = true; window.removeEventListener('resize', fit); }, 700);
+    }
+    $('enter').addEventListener('click', close); $('skip').addEventListener('click', close);
+    var gifts = document.querySelectorAll('.gift');
+    for (var i = 0; i < gifts.length; i++) gifts[i].addEventListener('click', function () { this.classList.add('open'); this.removeAttribute('aria-label'); });
+  })();
 
   /* ---------- finale ---------- */
   $('loveBtn').addEventListener('click', function () {
